@@ -102,7 +102,9 @@ enum BackgroundRemovalProcessor {
       let blockType = try engine.block.getType(block)
       throw BackgroundRemovalError.noImageFound(currentType: blockType)
     }
-    let fill = try engine.block.getFill(block)
+    guard let fill = try engine.block.getFill(block) else {
+      throw BackgroundRemovalError.noImageFound(currentType: try engine.block.getType(block))
+    }
     let fillType = try engine.block.getType(fill)
     guard fillType == FillType.image.rawValue else {
       throw BackgroundRemovalError.noImageFound(currentType: fillType)
